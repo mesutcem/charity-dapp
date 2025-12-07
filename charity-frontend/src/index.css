@@ -1,0 +1,284 @@
+/* GENEL STİLLER */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #0b1120; /* koyu lacivert / siyaha yakın */
+  color: #f9fafb;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+/* ANA YAPI */
+
+.app-root {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+.layout {
+  width: 100%;
+  max-width: 1100px;
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+/* SOL TABLO (DONÖR) */
+
+.left-table {
+  flex: 1;
+}
+
+.grid-table {
+  display: grid;
+  border: 1px solid #4b5563;
+  font-size: 13px;
+  background: #020617;
+}
+
+.donor-grid {
+  grid-template-columns: 1.6fr 1.4fr;
+}
+
+.recip-grid {
+  grid-template-columns: 2.2fr 1fr 1fr 1fr 1fr auto;
+}
+
+.cell {
+  padding: 6px 10px;
+  border-bottom: 1px solid #4b5563;
+}
+
+.cell-header {
+  font-weight: 600;
+  background: #111827;
+}
+
+.cell-border-left {
+  border-left: 1px solid #4b5563;
+}
+
+.cell-small {
+  font-size: 11px;
+}
+
+.cell-no-border {
+  border-left: none;
+  border-bottom: 1px solid #0b1120; /* arka planla aynı, çizgi yok gibi */
+}
+
+/* ORTA KARTLAR */
+
+.middle {
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: 12px;
+}
+
+.middle-card {
+  background: #111827;
+  border: 1px solid #4b5563;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.middle-title {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+/* SAĞ TABLO + BUTONLAR */
+
+.right-table {
+  flex: 1.6;
+}
+
+/* BUTON STİLİ */
+
+.donate-btn {
+  border-radius: 8px;
+  border: 1px solid #6ee7b7;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #6ee7b7;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.donate-btn:hover {
+  background: #6ee7b7;
+  color: #0b1120;
+}
+/* ---- GLOBAL THEME ---- */
+
+body {
+  background: radial-gradient(circle at top, #1a1f2e, #0b0d12 60%);
+  color: #e5e5e5;
+  font-family: Inter, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* GLASS CONTAINERS */
+.glass {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  box-shadow: 0 0 25px rgba(0,0,0,0.3);
+  padding: 16px;
+}
+
+/* Slight glow */
+.glass:hover {
+  border-color: rgba(255,255,255,0.18);
+  box-shadow: 0 0 30px rgba(0,0,0,0.45);
+}
+
+/* ---- GRID TABLE ---- */
+
+.grid-table {
+  display: grid;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.08);
+  overflow: hidden;
+}
+
+.cell {
+  padding: 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.cell-header {
+  background: rgba(255, 255, 255, 0.12) !important;
+  font-weight: bold;
+}
+
+.cell-border-left {
+  border-left: 1px solid rgba(255,255,255,0.08);
+}
+
+.cell-small {
+  font-size: 12px;
+}
+
+.cell-no-border {
+  border: none !important;
+}
+
+/* ---- BUTTONS ---- */
+
+.donate-btn {
+  padding: 6px 12px;
+  background: linear-gradient(135deg, #5a86ff, #74b3ff);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: 0.2s ease;
+  box-shadow: 0 0 12px rgba(90,134,255,0.4);
+}
+
+.donate-btn:hover {
+  background: linear-gradient(135deg, #6b9aff, #8cc1ff);
+  box-shadow: 0 0 18px rgba(120,160,255,0.6);
+}
+
+/* Disabled */
+.donate-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ---- LAYOUT ---- */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(240px, 0.9fr) minmax(0, 1.4fr);
+  gap: 24px;
+  padding: 24px 20px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: flex-start; /* hepsi yukarı hizalansın */
+}
+
+
+.left-table,
+.middle,
+.right-table {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+}
+
+/* Ortadaki kartlar biraz daha derli toplu dursun */
+.middle {
+  align-items: stretch;
+}
+
+.middle-card {
+  margin-bottom: 8px;
+}
+
+
+/* middle cards */
+.middle-card {
+  padding: 16px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.07);
+  backdrop-filter: blur(12px);
+  color: #fff;
+  text-align: center;
+  font-size: 13px;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+.middle-title {
+  opacity: 0.85;
+  margin-bottom: 4px;
+}
+
+/* NAV fix */
+.top-nav {
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+/* RESPONSIVE */
+@media (max-width: 890px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+.middle-actions {
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #444;
+  background: rgba(255, 255, 255, 0.04);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}

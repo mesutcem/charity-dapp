@@ -1,0 +1,19 @@
+# Node
+node_modules/
+npm-debug.log
+
+# Logs
+logs
+*.log
+
+# React build
+charity-frontend/dist/
+charity-frontend/build/
+
+# Sui
+.move/
+.keystore/
+.sui/
+
+# Env
+.env
